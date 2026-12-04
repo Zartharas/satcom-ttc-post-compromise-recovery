@@ -27,6 +27,12 @@ Study G is a post hoc, exploratory run by the same author with an AI assistant, 
 
 """
 
+STUDY_J = """### 5.13 Study J: larger conditioned population with intervals (post hoc)
+
+Study J is a post hoc, exploratory run by the same author with an AI assistant. It was written and run on the same day and was neither registered nor hashed beforehand. It reuses the Part I schedule generator and runner unchanged on 1,000 new seeds, in two forms: schedules as generated, and the same schedules with every message-phase fault moved to the first attempt, so that it is reached unless an earlier fault ends the exchange. Seed overlap with Study C was not checked. Intervals are 95% percentile bootstrap intervals (10,000 resamples). As generated, 835 of 2,000 scheduled faults were reached, close to Study C's 77 of 191. Among the 794 runs with at least one scheduled fault, `SUCCESS` was 70.2% (66.9 to 73.2), `INDETERMINATE` 18.4% (15.7 to 21.2), `EXPIRED` 7.4% (5.7 to 9.3) and `LOCKOUT` 4.0% (2.8 to 5.4). With first-attempt faults, 1,745 of 1,948 were reached and `SUCCESS` fell to 56.2% (52.6 to 59.7), with `EXPIRED` 17.9% (15.2 to 20.7), `INDETERMINATE` 15.1% (12.6 to 17.6) and `LOCKOUT` 10.8% (8.7 to 13.0). In 146 of 1,000 runs as generated, and 120 of 1,000 with first-attempt faults, the endpoints agreed on the key but verification was incomplete. These are descriptive proportions for a synthetic fault population, not reliability estimates, and the first-attempt form changes the fault-timing distribution rather than reweighting Study C.
+
+"""
+
 SEC8 = """## 8. Threats to Validity and Limitations
 
 The experiment was deliberately scoped as a bounded, synthetic, software-only study. It gains deterministic replay, exact fault placement and reproducible state inspection, and gives up inference about concrete cryptographic protocols and operational spacecraft. The table lists each threat, what it limits, and where the paper addresses it; Part II's threats follow in Section 8.10.
@@ -172,7 +178,10 @@ def apply_round9_fixes(text):
     t = _all(t, "T1 fault robustness", "T1 fault handling", 2)
 
     # Section 5.11 (Study F) before Results.
-    t = _rep(t, "## 6. Results", STUDY_F + STUDY_G + "## 6. Results")
+    t = _rep(t, "## 6. Results", STUDY_F + STUDY_G + STUDY_J + "## 6. Results")
+    # Positioning sentence aligned with the full read of CCSDS 355.1-B-1 (4 Dec 2026).
+    t = _rep(t, "and defines no handling of a lost signal in the text read [@ccsds_sdls_ep_355_1_b_1]",
+             "and defines a Key Activation Command PDU (Section 5.4.2.2) but no activation acknowledgment and no handling of a lost signal; the Compromised key state has no associated procedure (Section 5.4.1.2) [@ccsds_sdls_ep_355_1_b_1]")
 
     # Section 8 as a table.
     t = _span(t, "## 8. Threats to Validity and Limitations", "### 8.9 Ethical, legal, and safety scope", SEC8)
