@@ -179,6 +179,11 @@ def apply_round9_fixes(text):
 
     # Section 5.11 (Study F) before Results.
     t = _rep(t, "## 6. Results", STUDY_F + STUDY_G + STUDY_J + "## 6. Results")
+    # Scope sentence for the abstract's trust-anchor assumption, and wording consistent with the submitted package.
+    t = _rep(t, "Part II's loss values are stress parameters, not measurements of a TT&C uplink, and its exchange has not been independently reviewed.",
+             "Part II's loss values are stress parameters, not measurements of a TT&C uplink, and its exchange has not been independently reviewed. Replacement key material is assumed to arrive from an independent recovery trust anchor (Section 3.5); how that key is established is outside the study, and key renewal from pre-shared symmetric keys alone cannot provide post-compromise security [@bader_ttc_key_management].")
+    t = _all(t, "the new key", "the replacement key", 2)
+    t = _all(t, "no new key", "no replacement key", 2)
     # Positioning sentence aligned with the full read of CCSDS 355.1-B-1 (4 Dec 2026).
     t = _rep(t, "and defines no handling of a lost signal in the text read [@ccsds_sdls_ep_355_1_b_1]",
              "and defines a Key Activation Command PDU (Section 5.4.2.2) but no activation acknowledgment and no handling of a lost signal; the Compromised key state has no associated procedure (Section 5.4.1.2) [@ccsds_sdls_ep_355_1_b_1]")
