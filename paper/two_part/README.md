@@ -34,3 +34,6 @@ Reads Part I read-only, refuses to run if `paper/manuscript/manuscript.md` or `r
 
 ### Display label
 In the manuscript text the raw enum `SECURE_DEGRADED` is shown as `LOCKOUT` (output-only patch in `review_fixes_r9.py`). Frozen data and supplement tables keep the raw label.
+
+### TDSC 12-page version (draft)
+`tdsc_restructure.py` writes `out/manuscript_two_part_tdsc.md` (main text) and `out/supplement_tdsc_moved_sections.md` (moved text, verbatim, under original section numbers) from the compact-trim manuscript, output only. `latex_build_tdsc/build.sh <dir with IEEEtran.cls and IEEEtran.bst> <empty work dir>` builds it in the IEEE Computer Society class. Measured 12 pages at 10 pt including references (11 at 9 pt) on 4 Dec 2026; recheck in the TDSC template from the IEEE Template Selector before submission. Part I and the frozen Part II files are not edited.
